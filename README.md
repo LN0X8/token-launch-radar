@@ -29,3 +29,36 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input /path/to/snapshot.js
   3. Veda ($352.3M implied)
   4. USDD ($195.4M implied)
   5. Upshift ($126.4M implied)
+
+## Pipeline Architecture and Board Construction
+The ranking board is compiled through a deterministic computational pipeline that evaluates pre-token projects against real-world market benchmarks.
+
+### Snapshot Input & Isolation
+Execution initiates with the ingestion of a sealed DefiLlama snapshot file. The parser separates active tokens from candidate protocols, ensuring that only pre-token candidates and designated watchlist entries are evaluated for prospective valuation.
+
+### Category Multiples & Shrinkage
+Baseline valuation multiples are derived directly from live-token peers operating within identical categories. Market capitalization to TVL ratios are computed and adjusted using Bayesian shrinkage toward the global median, ensuring robust statistical stability even when sector sample sizes are sparse.
+
+### Adjustment Multipliers
+Implied valuations are further refined using three distinct scaling factors:
+- **Growth Multiplier:** Measures short-term TVL velocity and weekly momentum trends.
+- **Maturity Multiplier:** Rewards protocols with sustained operational history over time.
+- **Breadth Multiplier:** Scales valuation upward based on multi-chain deployment footprint.
+
+### Farm Plan Synthesis & Local Execution
+For every ranked protocol, the valuation engine synthesizes a concrete six-step farming strategy tailored to its underlying metrics and sector dynamics. Developers and researchers can easily reproduce these results locally by passing a target snapshot input path to the Node 22 entry script.
+
+## How to Read and Interpret the Board
+Navigating the radar successfully requires understanding both the analytical power and the inherent boundaries of quantitative market models.
+
+### What Implied Value Means (and Doesn't Mean)
+Implied value reflects a relative, peer-calibrated estimate of protocol worth derived from TVL and category multiples. It serves as a comparative market benchmark rather than a token price prediction, venture valuation, or guarantee of financial returns.
+
+### Pre-Token vs. Live-Token Separation
+Pre-token protocols lack public market capitalizations. Ranking them separately from live-token peers ensures that early-stage candidates are benchmarked accurately without distorting established market baselines.
+
+### Proper Use of Farm Plans
+The generated six-step roadmaps provide structured, practical blueprints for community engagement, integration milestones, and liquidity positioning, rather than rigid trading instructions.
+
+### Limits of Snapshot Estimates
+Estimates are inherently constrained by point-in-time data. They cannot account for fluid off-chain governance shifts, sudden macroeconomic liquidity shocks, or unforeseen smart contract vulnerabilities.
